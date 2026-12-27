@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "series": "metric_improvements",
+  "client_date": "2026-10-17",
+  "protocol": "paired-identity-protocol-v2",
+  "selection_metric": "validation.cross_day_closed_set.macro_rank1",
+  "target_metric": "test.cross_day_closed_set.rank1",
+  "target_value": 0.95,
+  "target_is_measured": false,
+  "test_policy": "Disabled while tuning; evaluate a locked checkpoint explicitly.",
+  "protocol_summary_sha256": "7157ece01b2c17d0393046b9c8f0fc3688e7dd8859da424a669376e20f122441",
+  "test_manifest_sha256": {
+    "test_gallery_manifest": "15ea49947988ee20a75c14cfe94eac39334b44d23d33e4415de4e13deb6773da",
+    "test_probe_manifest": "b9e0cc9d2fb04a702105fe1b70731d5b1461a23fd6f246226fbc5dce22ea17b6"
+  },
+  "experiments": [
+    {
+      "experiment_id": "M0",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "group": "FULL317_V2_METRIC",
+      "comparison_id": null,
+      "planned_changes": [],
+      "purpose": "Đối chứng ArcFace với batch 4, phủ đủ phiên và bổ sung cặp khác ngày",
+      "config": "M0_small_arcface_pairs_b4.json",
+      "config_sha256": "bd1e22978e9b349f2ddf389210f0dcc2c4261bb839175799b327506d05a7f8ef",
+      "run_dir": "M0_small_arcface_pairs_b4",
+      "notebook": "M0_small_arcface_pairs_b4_Colab.ipynb",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "primary"
+    },
+    {
+      "experiment_id": "M1",
+      "model": "convnext_small",
+      "loss_type": "arcface_triplet",
+      "group": "FULL317_V2_METRIC",
+      "comparison_id": "M0",
+      "planned_changes": [
+        "loss_type"
+      ],
+      "purpose": "ArcFace + 0.1 × Triplet khác ngày; đối chứng M0",
+      "config": "M1_small_arcface_triplet_b4.json",
+      "config_sha256": "968085cd8d89112d6acb31dd857126451bfea12fc20fb2cd0e46ea653fce6318",
+      "run_dir": "M1_small_arcface_triplet_b4",
+      "notebook": "M1_small_arcface_triplet_b4_Colab.ipynb",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "primary"
+    },
+    {
+      "experiment_id": "M2",
+      "model": "convnext_small",
+      "loss_type": "arcface_supcon",
+      "group": "FULL317_V2_METRIC",
+      "comparison_id": "M0",
+      "planned_changes": [
+        "loss_type"
+      ],
+      "purpose": "ArcFace + 0.1 × SupCon khác ngày; đối chứng M0",
+      "config": "M2_small_arcface_supcon_b4.json",
+      "config_sha256": "81f1de1a9c737598cb2a55539ae55c148f01ecee7abf7c1db05fb605b04c604e",
+      "run_dir": "M2_small_arcface_supcon_b4",
+      "notebook": "M2_small_arcface_supcon_b4_Colab.ipynb",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "primary"
+    },
+    {
+      "experiment_id": "M3",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "group": "FULL317_V2_METRIC",
+      "comparison_id": null,
+      "planned_changes": [
+        "batch_size",
+        "batches_per_epoch",
+        "coverage_batch_size",
+        "pair_identities"
+      ],
+      "purpose": "Đối chứng batch 8 tùy chọn, chỉ chạy khi profile đủ VRAM",
+      "config": "M3_small_arcface_pairs_b8.json",
+      "config_sha256": "bf79d80dac91caa934e70c15df9e34ac3c88fbd82dd07e6e0d3f6649f6cd9967",
+      "run_dir": "M3_small_arcface_pairs_b8",
+      "notebook": "M3_small_arcface_pairs_b8_Colab.ipynb",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "optional_gpu_profile_required"
+    },
+    {
+      "experiment_id": "M4",
+      "model": "convnext_small",
+      "loss_type": "arcface_triplet",
+      "group": "FULL317_V2_METRIC",
+      "comparison_id": "M3",
+      "planned_changes": [
+        "loss_type"
+      ],
+      "purpose": "Triplet khác ngày batch 8; đối chứng M3",
+      "config": "M4_small_arcface_triplet_b8.json",
+      "config_sha256": "7ebfbe8d06ab88cda3efd3b2bd6838630a5fa63c70174d1d0fbf78fa071195d7",
+      "run_dir": "M4_small_arcface_triplet_b8",
+      "notebook": "M4_small_arcface_triplet_b8_Colab.ipynb",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "optional_gpu_profile_required"
+    },
+    {
+      "experiment_id": "M5",
+      "model": "convnext_small",
+      "loss_type": "arcface_supcon",
+      "group": "FULL317_V2_METRIC",
+      "comparison_id": "M3",
+      "planned_changes": [
+        "loss_type"
+      ],
+      "purpose": "SupCon khác ngày batch 8; đối chứng M3",
+      "config": "M5_small_arcface_supcon_b8.json",
+      "config_sha256": "b134937f25ed5beb08519e51ae0f6e93d45048e39bea0292d83e19172cdafab0",
+      "run_dir": "M5_small_arcface_supcon_b8",
+      "notebook": "M5_small_arcface_supcon_b8_Colab.ipynb",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "optional_gpu_profile_required"
+    }
+  ]
+}

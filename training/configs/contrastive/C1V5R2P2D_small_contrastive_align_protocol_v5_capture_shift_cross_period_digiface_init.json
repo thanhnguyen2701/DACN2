@@ -1,0 +1,114 @@
+{
+  "model": "convnext_small",
+  "modality": "normal_albedo",
+  "image_size": 224,
+  "embedding_dim": 256,
+  "loss_type": "contrastive",
+  "monitor_test": false,
+  "pretrained": true,
+  "freeze_epochs": 2,
+  "epochs": 25,
+  "batch_size": 32,
+  "backbone_lr": 3e-05,
+  "head_lr": 0.0003,
+  "weight_decay": 0.01,
+  "seed": 20261022,
+  "workers": 2,
+  "num_threads": 4,
+  "device": "cuda",
+  "amp": true,
+  "train_manifest": "../../../artifacts/experiments/protocol_v5/train.csv",
+  "validation_gallery_manifest": "../../../artifacts/experiments/protocol_v5/validation_gallery.csv",
+  "validation_probe_manifest": "../../../artifacts/experiments/protocol_v5/validation_probe.csv",
+  "test_gallery_manifest": null,
+  "test_probe_manifest": null,
+  "data_root": "../../../datasets/Photometric_DB_Full",
+  "output_dir": "../../../artifacts/final_selection/runs/C1V5R2P2D_small_contrastive_align_protocol_v5_capture_shift_cross_period_digiface_init",
+  "experiment_id": "C1V5R2P2D",
+  "train_group": "TRAIN352_V5_CONTRASTIVE",
+  "sampler_type": "contrastive_pk",
+  "pk_identities": 4,
+  "pk_sessions": 2,
+  "batches_per_epoch": 149,
+  "triplet_margin": 0.2,
+  "triplet_distance": "squared_euclidean",
+  "triplet_mining": "batch_hard",
+  "supcon_temperature": 0.07,
+  "selection_metric": "validation.closed_set.rank1",
+  "identity_balance_capture_dates": false,
+  "pk_prefer_cross_day": false,
+  "ema_decay": 0.999,
+  "unfreeze_warmup_epochs": 1,
+  "augmentation": {
+    "enabled": true,
+    "crop_scale": [
+      0.85,
+      1.0
+    ],
+    "translate_px": 8.0,
+    "hflip_p": 0.5,
+    "rotate_degrees": 10.0,
+    "albedo_gain": [
+      0.6,
+      1.6
+    ],
+    "albedo_gamma": [
+      0.7,
+      1.4
+    ],
+    "albedo_noise_std": 0.01,
+    "erase_p": 0.25,
+    "erase_area": [
+      0.02,
+      0.15
+    ],
+    "erase_aspect": [
+      0.3,
+      3.3
+    ],
+    "downscale_p": 0.25,
+    "downscale_factor": [
+      0.5,
+      0.9
+    ],
+    "blur_p": 0.25,
+    "blur_sigma_px": [
+      0.5,
+      1.5
+    ],
+    "normal_relief_p": 0.5,
+    "normal_relief_scale": [
+      0.7,
+      1.4
+    ],
+    "normal_noise_p": 0.25,
+    "normal_noise_deg": [
+      1.0,
+      3.0
+    ]
+  },
+  "normal_axes_path": "../../../artifacts/final_selection/normal_axes.json",
+  "preprocess_variant": "landmark_align_v1",
+  "landmarks_csv": "../../../artifacts/final_selection/landmarks_5pt.csv",
+  "backbone_init_path": "../../../artifacts/final_selection/digiface_pretrain/backbone_init.pt",
+  "backbone_init_branches": [
+    "normal",
+    "albedo"
+  ],
+  "albedo_normalization": "face_median",
+  "normal_normalization": "face_mean_frame",
+  "contrastive": {
+    "pk_identities": 8,
+    "pk_slots": 4,
+    "prefer_cross_day": true,
+    "triplet_weight": 1.0,
+    "triplet_margin": 0.2,
+    "supcon_weight": 1.0,
+    "supcon_temperature": 0.1,
+    "memory_size": 2048,
+    "memory_start_epoch": 3,
+    "cross_period_boundary": "2008-09-01",
+    "prefer_cross_period": true,
+    "cross_period_repeat": 2
+  }
+}

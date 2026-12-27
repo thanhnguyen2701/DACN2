@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "series": "final",
+  "client_date": "2026-10-22",
+  "protocol": "paired-identity-protocol-v2",
+  "selection_metric": "validation.cross_day_closed_set.rank1",
+  "target_metric": "test.cross_day_closed_set.rank1",
+  "target_value": 0.95,
+  "target_is_measured": false,
+  "test_policy": "Sealed until a selection lock exists (artifacts/final_selection); no test metrics during training (monitor_test=false); test is evaluated exactly once on the locked configuration.",
+  "base_config": "../metric_improvements/M0_small_arcface_pairs_b4.json",
+  "base_config_sha256": "bd1e22978e9b349f2ddf389210f0dcc2c4261bb839175799b327506d05a7f8ef",
+  "required_assets": {
+    "normal_axes_path": "artifacts/final_selection/normal_axes.json",
+    "landmarks_csv": "artifacts/final_selection/landmarks_5pt.csv (F2 only)"
+  },
+  "protocol_summary_sha256": "7157ece01b2c17d0393046b9c8f0fc3688e7dd8859da424a669376e20f122441",
+  "test_manifest_sha256": {
+    "test_gallery_manifest": "15ea49947988ee20a75c14cfe94eac39334b44d23d33e4415de4e13deb6773da",
+    "test_probe_manifest": "b9e0cc9d2fb04a702105fe1b70731d5b1461a23fd6f246226fbc5dce22ea17b6"
+  },
+  "experiments": [
+    {
+      "experiment_id": "F1A",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "group": "FULL317_V2_FINAL",
+      "comparison_id": "M0",
+      "planned_changes_vs_M0": [
+        "arcface_scale",
+        "augmentation",
+        "ema_decay",
+        "normal_axes_path",
+        "seed",
+        "selection_metric",
+        "train_group",
+        "unfreeze_warmup_epochs"
+      ],
+      "purpose": "R1: ArcFace s=30, augmentation đúng vật lý (lật/xoay normal theo trục đo được), EMA 0,999, warmup 1 epoch; seed A",
+      "config": "F1_small_arcface_aug_ema_s30_seedA.json",
+      "config_sha256": "7feb1da4c69f5b7b846376704edc2dc270c8572234ba4e12af9772cef6c2290a",
+      "run_dir": "F1_small_arcface_aug_ema_s30_seedA",
+      "seed": 20261022,
+      "preprocess_variant": "resize_pad_v1",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "primary"
+    },
+    {
+      "experiment_id": "F1B",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "group": "FULL317_V2_FINAL",
+      "comparison_id": "F1A",
+      "planned_changes_vs_M0": [
+        "arcface_scale",
+        "augmentation",
+        "ema_decay",
+        "normal_axes_path",
+        "seed",
+        "selection_metric",
+        "train_group",
+        "unfreeze_warmup_epochs"
+      ],
+      "purpose": "R1 như F1A, seed B (đánh giá độ dao động giữa hai seed)",
+      "config": "F1_small_arcface_aug_ema_s30_seedB.json",
+      "config_sha256": "b524de1799f47cabb80e67006fcce0098c7020aec7128a37c37b1c31f6b4753b",
+      "run_dir": "F1_small_arcface_aug_ema_s30_seedB",
+      "seed": 20261023,
+      "preprocess_variant": "resize_pad_v1",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "primary"
+    },
+    {
+      "experiment_id": "F2A",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "group": "FULL317_V2_FINAL",
+      "comparison_id": "F1A",
+      "planned_changes_vs_M0": [
+        "arcface_scale",
+        "augmentation",
+        "ema_decay",
+        "landmarks_csv",
+        "normal_axes_path",
+        "preprocess_variant",
+        "seed",
+        "selection_metric",
+        "train_group",
+        "unfreeze_warmup_epochs"
+      ],
+      "purpose": "R2: R1 + căn chỉnh theo tâm hai mắt (landmark_align_v1); seed A",
+      "config": "F2_small_arcface_aug_ema_s30_align_seedA.json",
+      "config_sha256": "243641558ce3a49ba8557388699cec6ac2e1e63cf1f216ebab77a399eb0d72a6",
+      "run_dir": "F2_small_arcface_aug_ema_s30_align_seedA",
+      "seed": 20261022,
+      "preprocess_variant": "landmark_align_v1",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "after_G2"
+    },
+    {
+      "experiment_id": "F2B",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "group": "FULL317_V2_FINAL",
+      "comparison_id": "F1B",
+      "planned_changes_vs_M0": [
+        "arcface_scale",
+        "augmentation",
+        "ema_decay",
+        "landmarks_csv",
+        "normal_axes_path",
+        "preprocess_variant",
+        "seed",
+        "selection_metric",
+        "train_group",
+        "unfreeze_warmup_epochs"
+      ],
+      "purpose": "R2 như F2A, seed B",
+      "config": "F2_small_arcface_aug_ema_s30_align_seedB.json",
+      "config_sha256": "ae1087a5d72c1888b3d66a63904ee72cd794174bd57db174c1ab531b91c741c9",
+      "run_dir": "F2_small_arcface_aug_ema_s30_align_seedB",
+      "seed": 20261023,
+      "preprocess_variant": "landmark_align_v1",
+      "train_session_count": 2371,
+      "train_id_count": 317,
+      "priority": "after_G2"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "date": "2026-10-12",
+  "max_new_screening_configs": 6,
+  "selection_metric": "validation.closed_set.rank1",
+  "initial_seed": 20261005,
+  "baseline": {
+    "experiment_id": "B0",
+    "group": "FULL317",
+    "model": "convnext_tiny",
+    "loss_type": "cross_entropy",
+    "seed": 20261005,
+    "epochs_csv": "../../../artifacts/experiments/baselines/B0_ce_epochs.csv",
+    "summary_json": "../../../artifacts/experiments/baselines/B0_ce_summary.json"
+  },
+  "experiments": [
+    {
+      "experiment_id": "A1",
+      "group": "FULL317",
+      "model": "convnext_tiny",
+      "loss_type": "arcface",
+      "comparison_id": "B0",
+      "config": "A1_tiny_arcface_full.json",
+      "config_sha256": "b14dc1df32b90b176ece7038d089313ff7bf9ee2259f749159fbb0aed8fec128",
+      "run_dir": "A1_tiny_arcface_full",
+      "notebook": "A1_tiny_arcface_full_Colab.ipynb",
+      "train_id_count": 317,
+      "train_session_count": 2096,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "A2",
+      "group": "MULTI173",
+      "model": "convnext_tiny",
+      "loss_type": "arcface",
+      "comparison_id": null,
+      "config": "A2_tiny_arcface_multi.json",
+      "config_sha256": "673aac875fa77b5fd3727a48cb3680a4593b8f25a16d155f0bbb202aa5f3ecf4",
+      "run_dir": "A2_tiny_arcface_multi",
+      "notebook": "A2_tiny_arcface_multi_Colab.ipynb",
+      "train_id_count": 173,
+      "train_session_count": 1952,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "A3",
+      "group": "MULTI173",
+      "model": "convnext_tiny",
+      "loss_type": "triplet",
+      "comparison_id": "A2",
+      "config": "A3_tiny_triplet_multi.json",
+      "config_sha256": "2dad3fc32c66d5ddd4987d2c5878458de1446ead71abb29c4efdff0cadf16a24",
+      "run_dir": "A3_tiny_triplet_multi",
+      "notebook": "A3_tiny_triplet_multi_Colab.ipynb",
+      "train_id_count": 173,
+      "train_session_count": 1952,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "A4",
+      "group": "MULTI173",
+      "model": "convnext_tiny",
+      "loss_type": "supcon",
+      "comparison_id": "A2",
+      "config": "A4_tiny_supcon_multi.json",
+      "config_sha256": "e97cbe3cd28c3630f76b365876abe6c06d799cf48fe14f3166952eeb554f8c4b",
+      "run_dir": "A4_tiny_supcon_multi",
+      "notebook": "A4_tiny_supcon_multi_Colab.ipynb",
+      "train_id_count": 173,
+      "train_session_count": 1952,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "B1",
+      "group": "FULL317",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "comparison_id": "A1",
+      "config": "B1_small_arcface_full.json",
+      "config_sha256": "5ed76f1eb41a1c5a1439a067c79b2b5574bd85cad4454feba6bfadbf539eaacf",
+      "run_dir": "B1_small_arcface_full",
+      "notebook": "B1_small_arcface_full_Colab.ipynb",
+      "train_id_count": 317,
+      "train_session_count": 2096,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "B2",
+      "group": "FULL317",
+      "model": "swin_t",
+      "loss_type": "arcface",
+      "comparison_id": "A1",
+      "config": "B2_swin_t_arcface_full.json",
+      "config_sha256": "f8003655958cbd2672563e18932572524ffed08c9c60fb8c8f25596a26f92da4",
+      "run_dir": "B2_swin_t_arcface_full",
+      "notebook": "B2_swin_t_arcface_full_Colab.ipynb",
+      "train_id_count": 317,
+      "train_session_count": 2096,
+      "priority": "optional_last"
+    }
+  ]
+}

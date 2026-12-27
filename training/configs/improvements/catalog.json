@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "protocol": "paired-identity-protocol-v2",
+  "client_date": "2026-10-16",
+  "selection_metric": "validation.cross_day_closed_set.macro_rank1",
+  "target_metric": "test.cross_day_closed_set.rank1",
+  "target_value": 0.95,
+  "target_is_measured": false,
+  "max_prepared_configs": 4,
+  "test_manifest_sha256": {
+    "test_gallery_manifest": "15ea49947988ee20a75c14cfe94eac39334b44d23d33e4415de4e13deb6773da",
+    "test_probe_manifest": "b9e0cc9d2fb04a702105fe1b70731d5b1461a23fd6f246226fbc5dce22ea17b6"
+  },
+  "test_policy": "Not monitored during tuning; evaluate locked best checkpoint explicitly.",
+  "protocol_summary_sha256": "7157ece01b2c17d0393046b9c8f0fc3688e7dd8859da424a669376e20f122441",
+  "experiments": [
+    {
+      "experiment_id": "U0",
+      "group": "FULL317_V2",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "comparison_id": null,
+      "planned_changes": [],
+      "purpose": "Đối chứng B1 huấn luyện mới trên protocol v2",
+      "config": "U0_small_arcface_reference.json",
+      "config_sha256": "98375820e4642b08878257d6698928c68416ac5c8302827ad0e0529ab5474bbe",
+      "run_dir": "U0_small_arcface_reference",
+      "notebook": "U0_small_arcface_reference_Colab.ipynb",
+      "train_id_count": 317,
+      "train_session_count": 2371,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "U1",
+      "group": "FULL317_V2",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "comparison_id": "U0",
+      "planned_changes": [
+        "batches_per_epoch",
+        "sampler_type"
+      ],
+      "purpose": "Cân bằng danh tính, giữ cả người một phiên",
+      "config": "U1_small_arcface_balanced.json",
+      "config_sha256": "049f1aeaf8bf597397501d505c991d53e19b30696b355205079ff610d5bf31b3",
+      "run_dir": "U1_small_arcface_balanced",
+      "notebook": "U1_small_arcface_balanced_Colab.ipynb",
+      "train_id_count": 317,
+      "train_session_count": 2371,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "U2",
+      "group": "FULL317_V2",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "comparison_id": "U1",
+      "planned_changes": [
+        "backbone_lr",
+        "head_lr"
+      ],
+      "purpose": "Giảm đồng thời LR backbone/head xuống một phần ba, giữ tỷ lệ hai nhóm",
+      "config": "U2_small_arcface_low_lr.json",
+      "config_sha256": "dbad940bffa9492b983cc6022374ce4ecb3dbc30f316ad06f22773a580268ea9",
+      "run_dir": "U2_small_arcface_low_lr",
+      "notebook": "U2_small_arcface_low_lr_Colab.ipynb",
+      "train_id_count": 317,
+      "train_session_count": 2371,
+      "priority": "normal"
+    },
+    {
+      "experiment_id": "U3",
+      "group": "FULL317_V2",
+      "model": "convnext_small",
+      "loss_type": "arcface",
+      "comparison_id": "U2",
+      "planned_changes": [
+        "weight_decay"
+      ],
+      "purpose": "Thử weight decay cao hơn để kiểm tra generalization; ưu tiên sau U0–U2",
+      "config": "U3_small_arcface_weight_decay.json",
+      "config_sha256": "5c314ba22f916dad216e4d5ed435f8bd629a39e05d877fd97df44ac545c8cd18",
+      "run_dir": "U3_small_arcface_weight_decay",
+      "notebook": "U3_small_arcface_weight_decay_Colab.ipynb",
+      "train_id_count": 317,
+      "train_session_count": 2371,
+      "priority": "optional"
+    }
+  ]
+}

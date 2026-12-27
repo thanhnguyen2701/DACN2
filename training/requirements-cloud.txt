@@ -1,0 +1,12 @@
+# torch và torchvision dùng bản CUDA có sẵn trên Colab.
+# Đã kiểm tra cục bộ với Python 3.14, torch 2.11, torchvision 0.26.
+numpy>=1.26
+Pillow>=10
+matplotlib
+# Dùng cho FR tham chiếu, căn chỉnh và nén mô hình
+opencv-python
+onnx
+onnxruntime
+# Dựng notebook và kiểm thử
+nbformat
+pytest

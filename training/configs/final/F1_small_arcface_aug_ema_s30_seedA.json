@@ -1,0 +1,78 @@
+{
+  "model": "convnext_small",
+  "modality": "normal_albedo",
+  "image_size": 224,
+  "embedding_dim": 256,
+  "loss_type": "arcface",
+  "arcface_scale": 30.0,
+  "arcface_margin": 0.5,
+  "monitor_test": false,
+  "pretrained": true,
+  "freeze_epochs": 2,
+  "epochs": 20,
+  "batch_size": 4,
+  "backbone_lr": 3e-05,
+  "head_lr": 0.0003,
+  "weight_decay": 0.01,
+  "seed": 20261022,
+  "workers": 0,
+  "num_threads": 4,
+  "device": "cuda",
+  "amp": true,
+  "train_manifest": "../../../artifacts/experiments/protocol_v2/train.csv",
+  "validation_gallery_manifest": "../../../artifacts/experiments/protocol_v2/validation_gallery.csv",
+  "validation_probe_manifest": "../../../artifacts/experiments/protocol_v2/validation_probe.csv",
+  "test_gallery_manifest": "../../../artifacts/experiments/protocol_v2/test_gallery.csv",
+  "test_probe_manifest": "../../../artifacts/experiments/protocol_v2/test_probe.csv",
+  "data_root": "../../../datasets/Photometric_DB_Full",
+  "output_dir": "../../../artifacts/final_selection/runs/F1_small_arcface_aug_ema_s30_seedA",
+  "experiment_id": "F1A",
+  "train_group": "FULL317_V2_FINAL",
+  "sampler_type": "coverage_pairs",
+  "pk_identities": 4,
+  "pk_sessions": 2,
+  "batches_per_epoch": 1186,
+  "triplet_margin": 0.2,
+  "triplet_distance": "squared_euclidean",
+  "triplet_mining": "batch_hard",
+  "supcon_temperature": 0.07,
+  "selection_metric": "validation.cross_day_closed_set.rank1",
+  "identity_balance_capture_dates": false,
+  "pk_prefer_cross_day": false,
+  "coverage_batch_size": 2,
+  "pair_identities": 1,
+  "mixed_prefer_cross_day": true,
+  "metric_cross_day_only": true,
+  "metric_loss_weight": 0.1,
+  "ema_decay": 0.999,
+  "unfreeze_warmup_epochs": 1,
+  "augmentation": {
+    "enabled": true,
+    "crop_scale": [
+      0.85,
+      1.0
+    ],
+    "translate_px": 8.0,
+    "hflip_p": 0.5,
+    "rotate_degrees": 10.0,
+    "albedo_gain": [
+      0.7,
+      1.4
+    ],
+    "albedo_gamma": [
+      0.8,
+      1.25
+    ],
+    "albedo_noise_std": 0.01,
+    "erase_p": 0.25,
+    "erase_area": [
+      0.02,
+      0.15
+    ],
+    "erase_aspect": [
+      0.3,
+      3.3
+    ]
+  },
+  "normal_axes_path": "../../../artifacts/final_selection/normal_axes.json"
+}

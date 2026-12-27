@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Dữ liệu, trọng số và kết quả chạy để ngoài repo
+/datasets/*
+!/datasets/*.py
+/artifacts/
+*.pt
+*.pth
+*.onnx
+*.npz

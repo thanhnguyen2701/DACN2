@@ -1,0 +1,23 @@
+{
+  "model": "tiny_conv",
+  "modality": "normal_albedo",
+  "image_size": 64,
+  "embedding_dim": 32,
+  "pretrained": false,
+  "freeze_epochs": 0,
+  "epochs": 12,
+  "batch_size": 4,
+  "backbone_lr": 0.003,
+  "head_lr": 0.01,
+  "weight_decay": 0.0,
+  "seed": 20261005,
+  "workers": 0,
+  "num_threads": 4,
+  "device": "cpu",
+  "amp": false,
+  "train_manifest": "../../artifacts/week1/smoke_protocol/train.csv",
+  "validation_gallery_manifest": "../../artifacts/week1/smoke_protocol/validation_gallery.csv",
+  "validation_probe_manifest": "../../artifacts/week1/smoke_protocol/validation_probe.csv",
+  "data_root": "../../datasets/Photometric_DB_Full",
+  "output_dir": "../../artifacts/week1/smoke_run"
+}

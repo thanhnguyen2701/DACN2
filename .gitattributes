@@ -1,0 +1,2 @@
+# Cấu hình được kiểm tra SHA-256 theo từng byte: không để Git đổi ký tự xuống dòng.
+* -text
